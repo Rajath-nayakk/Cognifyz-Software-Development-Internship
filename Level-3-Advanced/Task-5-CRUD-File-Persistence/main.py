@@ -51,8 +51,8 @@ class Task:
         Returns:
             str: Single line record suitable for file persistence.
         """
-        safe_title = self.title.replace(FILE_DELIMITER, "/")
-        safe_desc = self.description.replace(FILE_DELIMITER, "/")
+        safe_title = self.title.replace(FILE_DELIMITER, "/").replace("\r", " ").replace("\n", " ")
+        safe_desc = self.description.replace(FILE_DELIMITER, "/").replace("\r", " ").replace("\n", " ")
         return f"{self.task_id}{FILE_DELIMITER}{self.status}{FILE_DELIMITER}{safe_title}{FILE_DELIMITER}{safe_desc}\n"
 
     @classmethod
