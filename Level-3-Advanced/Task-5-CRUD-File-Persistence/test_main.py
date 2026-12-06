@@ -148,6 +148,14 @@ class TestFilePersistenceCRUD(unittest.TestCase):
         self.assertEqual(stats["pending"], 1)
         self.assertEqual(stats["completion_rate"], 50.0)
 
+    def test_multiline_fields_sanitized_in_file_persistence(self):
+        self.manager.create_task("Line1\nLine2", "Desc\r\nMore")
+        fresh_mgr = PersistentTaskManager(file_path=self.test_file)
+        tasks = fresh_mgr.get_all_tasks()
+        self.assertEqual(len(tasks), 1)
+        self.assertEqual(tasks[0].title, "Line1 Line2")
+        self.assertEqual(tasks[0].description, "Desc  More")
+
 
 if __name__ == '__main__':
     unittest.main()
